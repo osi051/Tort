@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Фирмаи торти Сапеда</title>
+<meta name="claude:search" content="Барномаи ҳисоби фирмаи торт: воридоти тортҳо, фурӯш ба магозаҳо, вазврат, қарз, фиристодан ба WhatsApp ва таърихи фоида. Cake wholesale sales and debt tracker in Tajik.">
+<style>
+:root{color-scheme:light;--bg:#eef3fb;--card:#fff;--ink:#0f1c36;--mute:#5b6985;--line:#dbe3f1;--acc:#2450e6;--acc2:#0b7f91;--on:#fff;--r:#ffd9d9;--y:#ffefb0;--g:#cdf3da}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1220;--card:#172033;--ink:#eef2ff;--mute:#9aa8c7;--line:#2a3752;--acc:#38bdf8;--acc2:#2dd4bf;--on:#06121f;--r:#5c2226;--y:#57470f;--g:#14502f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1220;--card:#172033;--ink:#eef2ff;--mute:#9aa8c7;--line:#2a3752;--acc:#38bdf8;--acc2:#2dd4bf;--on:#06121f;--r:#5c2226;--y:#57470f;--g:#14502f}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:12px 12px 90px}
+h1{font:700 30px Georgia,serif;margin:6px 0 2px;color:var(--acc)}h2{font-size:18px;margin:18px 0 8px}
+button,input,select,.btn{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card)}
+input,select{width:100%;margin:4px 0}
+.on,.main{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+.full{width:100%;margin-top:8px}.btn{display:block;text-align:center;text-decoration:none}
+.c{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.c div.t{flex:1;min-width:0}.c img,.ph{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--line)}
+small{color:var(--mute);display:block}.q{display:flex;align-items:center;gap:4px}.q input{width:52px;text-align:center}.q button{width:38px}
+.r{background:var(--r)}.y{background:var(--y)}.g{background:var(--g)}.r small,.y small,.g small{color:var(--ink)}
+.tot{font-size:20px;font-weight:700;text-align:right}#msg{color:var(--acc);font-weight:600}
+header{display:flex;gap:10px;align-items:center}header h1{margin:6px 0}
+.c,button,.btn{box-shadow:0 4px 14px #1b2f6b14;border-radius:14px}button{cursor:pointer;transition:transform .15s}button:active,.c:active{transform:scale(.96)}
+.on,.main{background:linear-gradient(120deg,var(--acc),var(--acc2));border:0}
+.menu{display:block;width:100%;text-align:left;padding:24px 20px;margin:14px 0;font-size:22px;font-weight:700;border-radius:22px}.menu small{font-weight:400;color:inherit}
+.last{font-size:13px;background:var(--card);border-left:4px solid var(--acc);border-radius:10px;padding:8px 10px}
+.in>*{animation:in .38s both}.in>:nth-child(2){animation-delay:.06s}.in>:nth-child(3){animation-delay:.12s}.in>:nth-child(n+4){animation-delay:.18s}
+@keyframes in{from{opacity:0;transform:translateX(36px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main><header id="n"></header><div id="msg" role="status"></div><div id="v"></div></main>
+<script>
+const K='sapeda1';let D={cakes:[],shops:[],orders:[]},ok=true;
+try{const s=localStorage.getItem(K);if(s)D=JSON.parse(s)}catch(e){ok=false}
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=x=>Math.round(x*100)/100,m=x=>R(x)+' с.';
+const day=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+let page='home',shop=null,edit=null,shopEdit=null,open=null,sel=null,month=day().slice(0,7),qs={},rs={},img='',wa='',armed='';
+function save(){try{if(!ok)throw 0;localStorage.setItem(K,JSON.stringify(D))}catch(e){say('Диққат: маълумот сабт нашуд!')}}
+function say(t){$('msg').textContent=t}
+const btn=(a,t,c='',i='')=>`<button class="${c}" data-a="${a}" data-i="${i}">${t}</button>`;
+const pic=c=>c.img?`<img src="${c.img}" alt="">`:'<span class="ph"></span>';
+const UP={in:'home',form:'in',var:'in',prices:'var',sale:'home',sform:'sale',shop:'sale',hist:'home',debt:'hist',paid:'hist',sales:'hist'};
+const TITLE={home:'Сапеда',in:'Воридот',form:'Торт',var:'Гуногун',prices:'Нархи магоза',sale:'Фурӯш',sform:'Магоза',shop:'Фармоиш',hist:'Таърих',debt:'Қарзҳо',paid:'Расчот',sales:'Фурӯши рӯзона'};
+const menu=(p,t,s,c='main')=>`<button class="menu ${c}" data-a="to" data-i="${p}">${t}<small>${s}</small></button>`;
+const price=(c,s)=>s?.prices?.[c.id]??c.price,cur=()=>D.shops.find(x=>x.id==shop);
+function to(p){page=p;open=sel=null;render();scrollTo(0,0);const v=$('v');v.classList.remove('in');void v.offsetWidth;v.classList.add('in')}
+function render(){
+$('n').innerHTML=(UP[page]?btn('up','‹ Бозгашт'):'')+`<h1>${TITLE[page]}</h1>`;
+const V={home:()=>menu('in','Воридот','Тортҳо ва нархҳо')+menu('sale','Фурӯш','Магозаҳо ва фармоиш')+menu('hist','Таърих','Қарз, расчот, фоида'),
+in:vIn,form:vForm,var:()=>shopList('prices'),prices:vPrices,sale:vSale,sform:vSform,shop:vShop,
+hist:()=>menu('debt','Қарзҳо','Сурх ва зард')+menu('paid','Расчот','Пурра пардохтшуда')+menu('sales','Фурӯш','Рӯзона ва моҳона'),
+debt:vHist,paid:vHist,sales:vHist};
+$('v').innerHTML=V[page]();if(page=='shop')calc()}
+function vForm(){const c=D.cakes.find(x=>x.id==edit)||{};img=c.img||'';
+return `<h2>${edit?'Тағйири торт':'Торти нав'}</h2><input type="file" accept="image/*" id="f" aria-label="Акс"><input id="cn" placeholder="Номи торт" value="${esc(c.name||'')}"><input id="cc" type="number" inputmode="decimal" placeholder="Нархи омад (сомонӣ)" value="${c.cost??''}"><input id="cp" type="number" inputmode="decimal" placeholder="Нархи фурӯш (сомонӣ)" value="${c.price??''}">${btn('addCake',edit?'Сабти тағйирот':'Добавит кардан','main full')}`}
+function vIn(){return btn('newCake','+ Торти нав','main full')+btn('to','Гуногун (нархи магозаҳо)','full','var')+(D.cakes.map(c=>`<div class="c">${pic(c)}<div class="t"><b>${esc(c.name)}</b><small>Омад ${m(c.cost)}, фурӯш ${m(c.price)}</small></div>${btn('editCake','✎','',c.id)}${btn('delCake',armed=='c'+c.id?'Нест?':'✕','',c.id)}</div>`).join('')||'<small>Ҳоло торт нест. Аввалинашро илова кунед.</small>')}
+const shopList=a=>D.shops.map(s=>`<div class="c"><div class="t"><b>${esc(s.name)}</b><small>${esc(s.addr)}, ${esc(s.tel)}</small></div>${btn(a,a=='shop'?'Фурӯш':'Нархҳо','main',s.id)}${a=='shop'?btn('editShop','✎','',s.id):''}</div>`).join('')||'<small>Ҳоло магоза нест.</small>';
+const vSale=()=>(wa?`<a class="btn main full" target="_blank" rel="noopener" href="${wa}">Фиристодан ба WhatsApp</a>`:'')+shopList('shop')+btn('editShop','+ Магозаи нав','full','0');
+function vSform(){const s=D.shops.find(x=>x.id==shopEdit)||{};return `<input id="sn" placeholder="Номи магоза" value="${esc(s.name||'')}"><input id="sa" placeholder="Адрес" value="${esc(s.addr||'')}"><input id="st" type="tel" placeholder="Телефони WhatsApp" value="${esc(s.tel||'')}">${btn('addShop','Сабти магоза','main full')}`}
+function vPrices(){const s=cur();return `<h2>${esc(s.name)}</h2><small>Холӣ монад, нархи умумӣ истифода мешавад.</small>`+D.cakes.map(c=>`<div class="c">${pic(c)}<div class="t"><b>${esc(c.name)}</b><small>Умумӣ: ${m(c.price)}</small><input type="number" inputmode="decimal" data-p="${c.id}" value="${s.prices?.[c.id]??''}" placeholder="${c.price}" aria-label="Нархи магоза"></div></div>`).join('')+btn('savePrices','Сабти нархҳо','main full')}
+function rows(o,k){return D.cakes.map(c=>`<div class="c">${pic(c)}<div class="t"><b>${esc(c.name)}</b><small>${m(price(c,cur()))}</small><small id="${k}s${c.id}"></small></div><div class="q">${btn('minus','−','',k+c.id)}<input type="number" inputmode="numeric" min="0" data-q="${k+c.id}" value="${o[c.id]||''}" placeholder="0" aria-label="Шумора">${btn('plus','+','',k+c.id)}</div></div>`).join('')}
+function vShop(){const s=cur(),l=D.orders.filter(o=>o.shop==shop&&o.it.length).pop();
+return `<h2>${esc(s.name)}</h2><div class="last">${l?`Охирон бор (${l.date}): ${l.it.map(i=>esc(i.name)+' × '+i.n).join(', ')}. Ҳамагӣ ${l.it.reduce((a,i)=>a+i.n,0)} дона.`:'Ин магоза ҳоло торт нагирифтааст.'}</div>`+(D.cakes.length?rows(qs,'q')+'<div class="tot" id="a"></div><h2>Вазврат</h2>'+rows(rs,'r')+'<div class="tot" id="b"></div><div class="tot" id="t"></div>'+btn('go','Продолжит','main full'):'<small>Аввал дар «Воридот» торт илова кунед.</small>')}
+const sum=(l,f='price')=>R(l.reduce((a,i)=>a+i.n*i[f],0));
+const items=o=>D.cakes.filter(c=>o[c.id]>0).map(c=>({name:c.name,n:o[c.id],price:price(c,cur()),cost:c.cost}));
+function calc(){for(const c of D.cakes)for(const[k,o]of[['q',qs],['r',rs]]){const e=$(k+'s'+c.id);if(e)e.textContent=o[c.id]?o[c.id]+' × '+price(c,cur())+' = '+m(o[c.id]*price(c,cur())):''}
+if($('t')){const a=sum(items(qs)),b=sum(items(rs));$('a').textContent='Фурӯш: '+m(a);$('b').textContent='Вазврат: −'+m(b);$('t').textContent='Итог: '+m(a-b)}}
+const left=o=>R(o.due-o.paid);
+function go(){const s=D.shops.find(x=>x.id==shop),it=items(qs),ret=items(rs);if(!it.length&&!ret.length)return say('Шумораи тортро нависед.');
+const t=R(sum(it)-sum(ret));
+if(t<0){let x=-t;const old=D.orders.filter(o=>o.shop==shop&&left(o)>0);if(x>R(old.reduce((a,o)=>a+left(o),0)))return say('Вазврат аз фурӯш ва қарзи магоза зиёд аст.');
+for(const o of old){const p=Math.min(x,left(o));o.due=R(o.due-p);x=R(x-p)}}
+D.orders.push({id:Date.now(),date:day(),shop,name:s.name,it,ret,due:Math.max(t,0),paid:0});save();
+const line=i=>`${i.name}: ${i.n} × ${i.price} = ${R(i.n*i.price)} с.`;
+const text=['Фирмаи торти Сапеда',day(),s.name,...it.map(line),...(ret.length?['Вазврат:',...ret.map(line)]:[]),'Итог: '+m(t)].join('\n');
+let tel=s.tel.replace(/\D/g,'');if(tel.length==9)tel='992'+tel;
+wa='https://wa.me/'+tel+'?text='+encodeURIComponent(text);qs={};rs={};to('sale');say('Фурӯш сабт шуд.');
+const a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
+function vHist(){const tab=page;let h='';
+if(tab!='sales'){const l=D.orders.filter(o=>(left(o)>0)==(tab=='debt')).reverse();
+return h+(l.map(o=>{const cls=left(o)<=0?'g':o.paid>0?'y':'r';return `<div class="c ${cls}"><div class="t" data-a="open" data-i="${o.id}" role="button" tabindex="0"><b>${esc(o.name)}: ${m(left(o)>0?left(o):o.due)}</b><small>${o.date}, ҳамагӣ ${m(o.due)}, дод ${m(o.paid)}</small>${open==o.id?detail(o):''}</div></div>${open==o.id&&left(o)>0?`<input id="pay" type="number" inputmode="decimal" placeholder="Чанд сомон дод?">${btn('pay','Расчот','main full',o.id)}`:''}`}).join('')||'<small>Ҳоло чизе нест.</small>')}
+const l=D.orders.filter(o=>o.date.startsWith(month)),days=[...new Set(l.map(o=>o.date))].sort().reverse();
+const stat=x=>{let n=0,a=0,rn=0,rv=0,p=0;for(const o of x){for(const i of o.it){n+=i.n;a+=i.n*i.price;p+=i.n*(i.price-i.cost)}for(const i of o.ret){rn+=i.n;rv+=i.n*i.price;p-=i.n*(i.price-i.cost)}}return `<small>Фурӯхтем: ${n} дона, ${m(a)}</small><small>Вазврат: ${rn} дона, ${m(rv)}</small><small><b>Фоида: ${m(p)}</b></small>`};
+return h+`<input type="month" id="mo" value="${month}" aria-label="Моҳ"><div class="c"><div class="t"><b>Ҷамъи моҳ</b>${stat(l)}</div></div>`+days.map(d=>{const x=l.filter(o=>o.date==d);return `<div class="c"><div class="t" data-a="day" data-i="${d}" role="button" tabindex="0"><b>${d}</b>${stat(x)}${sel==d?x.map(o=>`<p><b>${esc(o.name)}</b>${detail(o)}</p>`).join(''):''}</div></div>`}).join('')}
+const detail=o=>o.it.map(i=>`<small>${esc(i.name)}: ${i.n} × ${i.price}</small>`).join('')+o.ret.map(i=>`<small>Вазврат ${esc(i.name)}: ${i.n}</small>`).join('');
+const A={to:i=>{to(i);return false},up:()=>{to(UP[page]);return false},open:i=>open=open==i?null:+i,day:i=>sel=sel==i?null:i,
+newCake:()=>{edit=null;to('form');return false},editCake:i=>{edit=+i;to('form');return false},delCake:i=>{if(armed!='c'+i){armed='c'+i;return}D.cakes=D.cakes.filter(c=>c.id!=i);if(edit==i)edit=null;armed='';save()},
+addCake:()=>{const name=$('cn').value.trim(),cost=+$('cc').value,price=+$('cp').value;if(!name||!(cost>0)||!(price>0)){say('Ном ва ҳарду нархро пур кунед.');return false}const c={name,cost,price,img};if(edit)Object.assign(D.cakes.find(x=>x.id==edit),c);else D.cakes.push({id:Date.now(),...c});edit=null;save();to('in');say('Торт сабт шуд.');return false},
+editShop:i=>{shopEdit=+i;to('sform');return false},addShop:()=>{const s={name:$('sn').value.trim(),addr:$('sa').value.trim(),tel:$('st').value.trim()};if(!s.name||s.tel.replace(/\D/g,'').length<9){say('Ном ва рақами телефонро нависед.');return false}if(shopEdit)Object.assign(D.shops.find(x=>x.id==shopEdit),s);else D.shops.push({id:Date.now(),...s});shopEdit=null;save();to('sale');return false},
+shop:i=>{shop=+i;qs={};rs={};wa='';to('shop');return false},
+prices:i=>{shop=+i;to('prices');return false},
+savePrices:()=>{const s=cur();s.prices={};document.querySelectorAll('[data-p]').forEach(f=>{if(+f.value>0)s.prices[f.dataset.p]=+f.value});save();to('var');say('Нархҳо сабт шуданд.');return false},
+pay:i=>{const o=D.orders.find(x=>x.id==i),x=R(+$('pay').value);if(!(x>0)||x>left(o)){say('Маблағро аз 0 то '+m(left(o))+' нависед.');return false}o.paid=R(o.paid+x);save();if(left(o)<=0){open=null;say('Пурра расчот шуд. Ба «Расчот» гузашт.')}}};
+function step(k,v){(k[0]=='q'?qs:rs)[k.slice(1)]=Math.max(0,Math.floor(v)||0);calc()}
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i;say('');
+if(a=='plus'||a=='minus'){const f=document.querySelector(`[data-q="${i}"]`);f.value=Math.max(0,(+f.value||0)+(a=='plus'?1:-1));return step(i,+f.value)}
+if(a=='go')return go();if(a!='delCake')armed='';if(A[a](i)!==false)render()};
+document.onkeydown=e=>{if(e.key=='Enter'&&e.target.matches('[role=button]'))e.target.click()};
+document.oninput=e=>{if(e.target.dataset.q)step(e.target.dataset.q,+e.target.value)};
+document.onchange=e=>{const t=e.target;if(t.id=='mo'){month=t.value||month;render()}
+if(t.id=='f'&&t.files[0]){const u=URL.createObjectURL(t.files[0]),p=new Image;p.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,240/Math.max(p.width,p.height));c.width=p.width*k;c.height=p.height*k;c.getContext('2d').drawImage(p,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(u);say('Акс тайёр.')};p.src=u}};
+to('home');if(!ok)say('Хотираи браузер кор намекунад.');
+</script></body></html>
